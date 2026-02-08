@@ -300,9 +300,18 @@ BEGIN_LTO_ALWAYS_INLINE(void) loop(void)
     if ( engineIsRunning(currentLoopTime) )
     {
       setRpm(currentStatus, getRPM());
-      if( (currentStatus.RPM > 0) && (currentStatus.fuelPumpOn == false) )
+
+      if (currentStatus.secondFuelTableActive) 
       {
-        FUEL_PUMP_ON();
+        if( (currentStatus.RPM > 0) && (currentStatus.fuelPumpOn) )
+        {
+          FUEL_PUMP_OFF();
+        }
+      } else {
+        if( (currentStatus.RPM > 0) && (currentStatus.fuelPumpOn == false) )
+        {
+          FUEL_PUMP_ON();
+        }
       }
     }
     else
